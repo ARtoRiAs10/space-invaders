@@ -140,7 +140,6 @@ dist
 
 # SvelteKit build / generate output
 .svelte-kit
-package-lock.json
 .trunk
 # End of https://www.toptal.com/developers/gitignore/api/node
 # production additions
