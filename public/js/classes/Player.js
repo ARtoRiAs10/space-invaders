@@ -2,7 +2,7 @@ class Player {
   constructor() {
     this.velocity = {
       x: 0,
-      y: 0
+      y: 0,
     }
 
     this.rotation = 0
@@ -17,7 +17,7 @@ class Player {
       this.height = image.height * scale
       this.position = {
         x: canvas.width / 2 - this.width / 2,
-        y: canvas.height - this.height - 20
+        y: canvas.height - this.height - 20,
       }
     }
 
@@ -31,24 +31,12 @@ class Player {
 
     c.save()
     c.globalAlpha = this.opacity
-    c.translate(
-      player.position.x + player.width / 2,
-      player.position.y + player.height / 2
-    )
+    c.translate(player.position.x + player.width / 2, player.position.y + player.height / 2)
     c.rotate(this.rotation)
 
-    c.translate(
-      -player.position.x - player.width / 2,
-      -player.position.y - player.height / 2
-    )
+    c.translate(-player.position.x - player.width / 2, -player.position.y - player.height / 2)
 
-    c.drawImage(
-      this.image,
-      this.position.x,
-      this.position.y,
-      this.width,
-      this.height
-    )
+    c.drawImage(this.image, this.position.x, this.position.y, this.width, this.height)
     c.restore()
   }
 
@@ -66,16 +54,16 @@ class Player {
         new Particle({
           position: {
             x: this.position.x + this.width / 2,
-            y: this.position.y + this.height
+            y: this.position.y + this.height,
           },
           velocity: {
             x: (Math.random() - 0.5) * 1.5,
-            y: 1.4
+            y: 1.4,
           },
           radius: Math.random() * 2,
           color: 'white',
-          fades: true
-        })
+          fades: true,
+        }),
       )
     }
   }

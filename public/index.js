@@ -15,21 +15,21 @@ let powerUps = []
 
 let keys = {
   a: {
-    pressed: false
+    pressed: false,
   },
   d: {
-    pressed: false
+    pressed: false,
   },
   space: {
-    pressed: false
-  }
+    pressed: false,
+  },
 }
 
 let frames = 0
 let randomInterval = Math.floor(Math.random() * 500 + 500)
 let game = {
   over: false,
-  active: true
+  active: true,
 }
 let score = 0
 
@@ -49,21 +49,21 @@ function init() {
 
   keys = {
     a: {
-      pressed: false
+      pressed: false,
     },
     d: {
-      pressed: false
+      pressed: false,
     },
     space: {
-      pressed: false
-    }
+      pressed: false,
+    },
   }
 
   frames = 0
   randomInterval = Math.floor(Math.random() * 500 + 500)
   game = {
     over: false,
-    active: true
+    active: true,
   }
   score = 0
 
@@ -72,15 +72,15 @@ function init() {
       new Particle({
         position: {
           x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height
+          y: Math.random() * canvas.height,
         },
         velocity: {
           x: 0,
-          y: 0.3
+          y: 0.3,
         },
         radius: Math.random() * 2,
-        color: 'white'
-      })
+        color: 'white',
+      }),
     )
   }
 }
@@ -104,7 +104,7 @@ function endGame() {
   createParticles({
     object: player,
     color: 'white',
-    fades: true
+    fades: true,
   })
 }
 
@@ -125,8 +125,7 @@ function animate() {
   for (let i = powerUps.length - 1; i >= 0; i--) {
     const powerUp = powerUps[i]
 
-    if (powerUp.position.x - powerUp.radius >= canvas.width)
-      powerUps.splice(i, 1)
+    if (powerUp.position.x - powerUp.radius >= canvas.width) powerUps.splice(i, 1)
     else powerUp.update()
   }
 
@@ -136,13 +135,13 @@ function animate() {
       new PowerUp({
         position: {
           x: 0,
-          y: Math.random() * 300 + 15
+          y: Math.random() * 300 + 15,
         },
         velocity: {
           x: 5,
-          y: 0
-        }
-      })
+          y: 0,
+        },
+      }),
     )
   }
 
@@ -152,13 +151,13 @@ function animate() {
       new Bomb({
         position: {
           x: randomBetween(Bomb.radius, canvas.width - Bomb.radius),
-          y: randomBetween(Bomb.radius, canvas.height - Bomb.radius)
+          y: randomBetween(Bomb.radius, canvas.height - Bomb.radius),
         },
         velocity: {
           x: (Math.random() - 0.5) * 6,
-          y: (Math.random() - 0.5) * 6
-        }
-      })
+          y: (Math.random() - 0.5) * 6,
+        },
+      }),
     )
   }
 
@@ -195,10 +194,7 @@ function animate() {
   })
 
   invaderProjectiles.forEach((invaderProjectile, index) => {
-    if (
-      invaderProjectile.position.y + invaderProjectile.height >=
-      canvas.height
-    ) {
+    if (invaderProjectile.position.y + invaderProjectile.height >= canvas.height) {
       setTimeout(() => {
         invaderProjectiles.splice(index, 1)
       }, 0)
@@ -208,7 +204,7 @@ function animate() {
     if (
       rectangularCollision({
         rectangle1: invaderProjectile,
-        rectangle2: player
+        rectangle2: player,
       })
     ) {
       invaderProjectiles.splice(index, 1)
@@ -226,7 +222,7 @@ function animate() {
       if (
         Math.hypot(
           projectile.position.x - bomb.position.x,
-          projectile.position.y - bomb.position.y
+          projectile.position.y - bomb.position.y,
         ) <
           projectile.radius + bomb.radius &&
         !bomb.active
@@ -243,7 +239,7 @@ function animate() {
       if (
         Math.hypot(
           projectile.position.x - powerUp.position.x,
-          projectile.position.y - powerUp.position.y
+          projectile.position.y - powerUp.position.y,
         ) <
         projectile.radius + powerUp.radius
       ) {
@@ -272,9 +268,7 @@ function animate() {
 
     // spawn projectiles
     if (frames % 100 === 0 && grid.invaders.length > 0) {
-      grid.invaders[Math.floor(Math.random() * grid.invaders.length)].shoot(
-        invaderProjectiles
-      )
+      grid.invaders[Math.floor(Math.random() * grid.invaders.length)].shoot(invaderProjectiles)
     }
 
     for (let i = grid.invaders.length - 1; i >= 0; i--) {
@@ -288,25 +282,22 @@ function animate() {
 
         // if bomb touches invader, remove invader
         if (
-          Math.hypot(
-            invader.position.x - bomb.position.x,
-            invader.position.y - bomb.position.y
-          ) <
+          Math.hypot(invader.position.x - bomb.position.x, invader.position.y - bomb.position.y) <
             invaderRadius + bomb.radius &&
           bomb.active
         ) {
           score += 50
-          scoreEl.innerHTML = score
+          scoreEl.textContent = String(score)
 
           grid.invaders.splice(i, 1)
           createScoreLabel({
             object: invader,
-            score: 50
+            score: 50,
           })
 
           createParticles({
             object: invader,
-            fades: true
+            fades: true,
           })
         }
       }
@@ -314,34 +305,28 @@ function animate() {
       // projectiles hit enemy
       projectiles.forEach((projectile, j) => {
         if (
-          projectile.position.y - projectile.radius <=
-            invader.position.y + invader.height &&
+          projectile.position.y - projectile.radius <= invader.position.y + invader.height &&
           projectile.position.x + projectile.radius >= invader.position.x &&
-          projectile.position.x - projectile.radius <=
-            invader.position.x + invader.width &&
+          projectile.position.x - projectile.radius <= invader.position.x + invader.width &&
           projectile.position.y + projectile.radius >= invader.position.y
         ) {
           setTimeout(() => {
-            const invaderFound = grid.invaders.find(
-              (invader2) => invader2 === invader
-            )
-            const projectileFound = projectiles.find(
-              (projectile2) => projectile2 === projectile
-            )
+            const invaderFound = grid.invaders.find((invader2) => invader2 === invader)
+            const projectileFound = projectiles.find((projectile2) => projectile2 === projectile)
 
             // remove invader and projectile
             if (invaderFound && projectileFound) {
               score += 100
-              scoreEl.innerHTML = score
+              scoreEl.textContent = String(score)
 
               // dynamic score labels
               createScoreLabel({
-                object: invader
+                object: invader,
               })
 
               createParticles({
                 object: invader,
-                fades: true
+                fades: true,
               })
 
               // singular projectile hits an enemy
@@ -353,10 +338,7 @@ function animate() {
                 const firstInvader = grid.invaders[0]
                 const lastInvader = grid.invaders[grid.invaders.length - 1]
 
-                grid.width =
-                  lastInvader.position.x -
-                  firstInvader.position.x +
-                  lastInvader.width
+                grid.width = lastInvader.position.x - firstInvader.position.x + lastInvader.width
                 grid.position.x = firstInvader.position.x
               } else {
                 grids.splice(gridIndex, 1)
@@ -370,7 +352,7 @@ function animate() {
       if (
         rectangularCollision({
           rectangle1: invader,
-          rectangle2: player
+          rectangle2: player,
         }) &&
         !game.over
       )
@@ -381,10 +363,7 @@ function animate() {
   if (keys.a.pressed && player.position.x >= 0) {
     player.velocity.x = -7
     player.rotation = -0.15
-  } else if (
-    keys.d.pressed &&
-    player.position.x + player.width <= canvas.width
-  ) {
+  } else if (keys.d.pressed && player.position.x + player.width <= canvas.width) {
     player.velocity.x = 7
     player.rotation = 0.15
   } else {
@@ -401,25 +380,20 @@ function animate() {
     spawnBuffer -= 100
   }
 
-  if (
-    keys.space.pressed &&
-    player.powerUp === 'MachineGun' &&
-    frames % 2 === 0 &&
-    !game.over
-  ) {
+  if (keys.space.pressed && player.powerUp === 'MachineGun' && frames % 2 === 0 && !game.over) {
     if (frames % 6 === 0) audio.shoot.play()
     projectiles.push(
       new Projectile({
         position: {
           x: player.position.x + player.width / 2,
-          y: player.position.y
+          y: player.position.y,
         },
         velocity: {
           x: 0,
-          y: -10
+          y: -10,
         },
-        color: 'yellow'
-      })
+        color: 'yellow',
+      }),
     )
   }
 
@@ -463,13 +437,13 @@ addEventListener('keydown', ({ key }) => {
         new Projectile({
           position: {
             x: player.position.x + player.width / 2,
-            y: player.position.y
+            y: player.position.y,
           },
           velocity: {
             x: 0,
-            y: -10
-          }
-        })
+            y: -10,
+          },
+        }),
       )
 
       break
@@ -488,5 +462,24 @@ addEventListener('keyup', ({ key }) => {
       keys.space.pressed = false
 
       break
+  }
+})
+// --- AI Tip (optional; free OpenRouter model server-side, rule fallback) ---
+document.querySelector('#hintButton')?.addEventListener('click', async () => {
+  const hintText = document.querySelector('#hintText')
+  hintText.textContent = 'Thinking…'
+  const invadersRemaining = grids.reduce((n, g) => n + g.invaders.length, 0)
+  try {
+    const res = await fetch('/api/hint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ score, lives: 3, wave: grids.length + 1, invadersRemaining }),
+    })
+    const data = await res.json().catch(() => null)
+    hintText.textContent = data?.tip
+      ? `${data.tip} (${data.source === 'ai' ? 'AI' : 'rules'})`
+      : 'No tip available right now.'
+  } catch {
+    hintText.textContent = 'Tip unavailable offline — keep moving and target the lowest invader.'
   }
 })
