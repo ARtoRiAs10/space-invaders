@@ -45,13 +45,5 @@
         }
       ]
     }
-  ],
-  "framework": null,
-  "buildCommand": null,
-  "installCommand": "npm ci --ignore-scripts",
-  "functions": {
-    "api/*.mjs": {
-      "runtime": "nodejs22.x"
-    }
-  }
+  ]
 }
