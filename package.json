@@ -3,13 +3,30 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "serve public"
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "lint": "eslint public server.mjs api server tests benchmarks",
+    "format": "prettier --write .",
+    "bench": "node benchmarks/bench.mjs"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "description": "",
   "dependencies": {
     "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
